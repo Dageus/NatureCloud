@@ -15,7 +15,6 @@
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        system = "x86_64-linux"; # Adjust to your architecture
         pkgs = import nixpkgs {
           inherit system;
           config = {
@@ -26,18 +25,31 @@
       {
         devShells.default = pkgs.mkShell {
           nativeBuildInputs = with pkgs; [
-            packer
             terraform
+            tflint
+            packer
             docker
             awscli2
-            tflint
+            go
+            jdk11
+            maven
           ];
         };
 
         shellHook = ''
           echo "========== CNV Dev Environment Loaded =========="
-          terraform --version
-          packer --version
+          echo "== Infra"
+          echo "terraform: $(terraform --version)"
+          echo "packer: $(packer --version)"
+          echo "aws: $(aws --version)"
+
+          echo "== Dev"
+          echo "java: $(java --version)"
+          echo "maven: $(mvn --version)"
+
+          echo "== Tooling"
+          echo "go: $(go version)"
+          echo "docker: $(docker --version)"
         '';
       }
     );
