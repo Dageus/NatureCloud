@@ -34,23 +34,23 @@
             jdk11
             maven
           ];
+
+          shellHook = ''
+            echo "========== CNV Dev Environment Loaded =========="
+            echo "== Infra"
+            echo "terraform: $(terraform --version)"
+            echo "packer: $(packer --version)"
+            echo "aws: $(aws --version)"
+
+            echo "== Dev"
+            echo "java: $(java --version)"
+            echo "maven: $(mvn --version)"
+
+            echo "== Tooling"
+            echo "go: $(go version)"
+            echo "docker: $(docker --version)"
+          '';
         };
-
-        shellHook = ''
-          echo "========== CNV Dev Environment Loaded =========="
-          echo "== Infra"
-          echo "terraform: $(terraform --version)"
-          echo "packer: $(packer --version)"
-          echo "aws: $(aws --version)"
-
-          echo "== Dev"
-          echo "java: $(java --version)"
-          echo "maven: $(mvn --version)"
-
-          echo "== Tooling"
-          echo "go: $(go version)"
-          echo "docker: $(docker --version)"
-        '';
       }
     );
 }
