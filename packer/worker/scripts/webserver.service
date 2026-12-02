@@ -1,0 +1,24 @@
+[Unit]
+Description=NatureCloud service
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+User=nature_cloud
+Group=apps
+WorkingDirectory=/opt/nature_cloud/
+
+ExecStart=/usr/bin/java -cp /opt/nature_cloud/webserver.jar pt.ulisboa.tecnico.cnv.webserver.WebServer
+SuccessExitStatus=143
+
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
