@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.dna;
+package io.github.dageus.naturecloud.dna;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -16,7 +16,7 @@ import com.amazonaws.services.lambda.runtime.RequestHandler;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
-import static pt.ulisboa.tecnico.cnv.dna.Dna.runDna;
+import static io.github.dageus.naturecloud.dna.Dna.runDna;
 
 public class DnaHandler implements HttpHandler, RequestHandler<Map<String, String>, String> {
 
@@ -104,7 +104,7 @@ public class DnaHandler implements HttpHandler, RequestHandler<Map<String, Strin
      */
     public static void main(String[] args) throws Exception {
         if (args.length < 2) {
-            System.out.println("Usage: java -cp pt.ulisboa.tecnico.cnv.dna.DnaHandler <[name1:]seq_fasta1> <[name2:]seq_fasta2> [minLength] [stopOnFirst]");
+            System.out.println("Usage: java -cp io.github.dageus.naturecloud.dna.DnaHandler <[name1:]seq_fasta1> <[name2:]seq_fasta2> [minLength] [stopOnFirst]");
             return;
         }
         String[] seq1 = args.length > 0 ? Dna.parseDnaParam(args[0]) : Dna.parseDnaParam("seq1:ATGC");

@@ -12,5 +12,5 @@ This project contains a web server that exposes functionality of the workloads.
 To run Web Server locally, execute this command:
 
 ```
-java -cp target/webserver-1.0.0-SNAPSHOT-jar-with-dependencies.jar pt.ulisboa.tecnico.cnv.webserver.WebServer
+java -cp target/webserver-1.0.0-SNAPSHOT-jar-with-dependencies.jar io.github.dageus.naturecloud.webserver.WebServer
 ```

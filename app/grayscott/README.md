@@ -13,5 +13,5 @@ This project contains Gray-Scott reaction-diffusion pattern generation functiona
 To run this workload locally in CLI, execute this command:
 
 ```
-java -cp target/grayscott-1.0.0-SNAPSHOT-jar-with-dependencies.jar pt.ulisboa.tecnico.cnv.grayscott.GrayScottHandler <size> <maxIterations> <feedF> <killK> <stopOnExtinction:true|false> <seedMode:center|ring|stripe> [output_image.png]
+java -cp target/grayscott-1.0.0-SNAPSHOT-jar-with-dependencies.jar io.github.dageus.naturecloud.grayscott.GrayScottHandler <size> <maxIterations> <feedF> <killK> <stopOnExtinction:true|false> <seedMode:center|ring|stripe> [output_image.png]
 ```

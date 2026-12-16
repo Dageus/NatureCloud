@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.grayscott;
+package io.github.dageus.naturecloud.grayscott;
 
 import java.awt.image.BufferedImage;
 import java.util.Locale;

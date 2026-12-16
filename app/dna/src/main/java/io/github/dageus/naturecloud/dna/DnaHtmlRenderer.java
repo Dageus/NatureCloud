@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.dna;
+package io.github.dageus.naturecloud.dna;
 
 import java.io.IOException;
 import java.io.InputStream;

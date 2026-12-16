@@ -12,5 +12,5 @@ This project contains Julia set fractals generation functionality.
 To run this workload locally in CLI, execute this command:
 
 ```
-java -cp target/fractals-1.0.0-SNAPSHOT-jar-with-dependencies.jar pt.ulisboa.tecnico.cnv.fractals.FractalsHandler <width> <height> <iterations> <output_image.png>
+java -cp target/fractals-1.0.0-SNAPSHOT-jar-with-dependencies.jar io.github.dageus.naturecloud.fractals.FractalsHandler <width> <height> <iterations> <output_image.png>
 ```

@@ -1,12 +1,12 @@
-package pt.ulisboa.tecnico.cnv.webserver;
+package io.github.dageus.naturecloud.webserver;
 
 import java.net.InetSocketAddress;
 
 import com.sun.net.httpserver.HttpServer;
 
-import pt.ulisboa.tecnico.cnv.dna.DnaHandler;
-import pt.ulisboa.tecnico.cnv.fractals.FractalsHandler;
-import pt.ulisboa.tecnico.cnv.grayscott.GrayScottHandler;
+import io.github.dageus.naturecloud.dna.DnaHandler;
+import io.github.dageus.naturecloud.fractals.FractalsHandler;
+import io.github.dageus.naturecloud.grayscott.GrayScottHandler;
 
 public class WebServer {
     public static void main(String[] args) throws Exception {

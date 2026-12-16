@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.fractals;
+package io.github.dageus.naturecloud.fractals;
 
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.RequestHandler;
@@ -97,7 +97,7 @@ public class FractalsHandler implements HttpHandler, RequestHandler<Map<String, 
      */
     public static void main(String[] args) {
         if (args.length < 4) {
-            System.out.println("Usage: java pt.ulisboa.tecnico.cnv.fractals.FractalsHandler <width> <height> <iterations> <output_image.png>");
+            System.out.println("Usage: java io.github.dageus.naturecloud.fractals.FractalsHandler <width> <height> <iterations> <output_image.png>");
             return;
         }
 

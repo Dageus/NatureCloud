@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.grayscott;
+package io.github.dageus.naturecloud.grayscott;
 
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.RequestHandler;
@@ -104,7 +104,7 @@ public class GrayScottHandler implements HttpHandler, RequestHandler<Map<String,
      */
     public static void main(String[] args) {
         if (args.length < 6) {
-            System.err.println("Usage: java pt.ulisboa.tecnico.cnv.grayscott.GrayScottHandler <size> <maxIterations> <feedF> <killK> <stopOnExtinction:true|false> <seedMode:center|ring|stripe> [output.png]");
+            System.err.println("Usage: java io.github.dageus.naturecloud.grayscott.GrayScottHandler <size> <maxIterations> <feedF> <killK> <stopOnExtinction:true|false> <seedMode:center|ring|stripe> [output.png]");
             return;
         }
 

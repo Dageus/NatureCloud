@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.fractals;
+package io.github.dageus.naturecloud.fractals;
 
 import java.awt.image.BufferedImage;
 

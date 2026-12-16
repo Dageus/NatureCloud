@@ -10,7 +10,7 @@ User=nature_cloud
 Group=apps
 WorkingDirectory=/opt/nature_cloud/
 
-ExecStart=/usr/bin/java -cp /opt/nature_cloud/webserver.jar pt.ulisboa.tecnico.cnv.webserver.WebServer
+ExecStart=/usr/bin/java -cp /opt/nature_cloud/webserver.jar io.github.dageus.naturecloud.webserver.WebServer
 SuccessExitStatus=143
 
 Restart=on-failure

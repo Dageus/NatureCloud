@@ -1,4 +1,4 @@
-package pt.ulisboa.tecnico.cnv.webserver;
+package io.github.dageus.naturecloud.webserver;
 
 import java.io.IOException;
 import java.io.OutputStream;
