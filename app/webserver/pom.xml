@@ -9,58 +9,31 @@
   <artifactId>webserver</artifactId>
   <name>webserver</name>
 
-  <properties>
-    <maven.compiler.source>11</maven.compiler.source>
-    <maven.compiler.target>11</maven.compiler.target>
-  </properties>
-
   <dependencies>
-      <dependency>
-	        <groupId>${project.groupId}</groupId>
-          <artifactId>fractals</artifactId>
-          <version>${project.version}</version>
-          <scope>compile</scope>
-      </dependency>
-      <dependency>
-	        <groupId>${project.groupId}</groupId>
-          <artifactId>dna</artifactId>
-          <version>${project.version}</version>
-          <scope>compile</scope>
-      </dependency>
-      <dependency>
-	        <groupId>${project.groupId}</groupId>
-          <artifactId>grayscott</artifactId>
-          <version>${project.version}</version>
-          <scope>compile</scope>
-      </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>fractals</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>dna</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>grayscott</artifactId>
+      <version>${project.version}</version>
+    </dependency>
   </dependencies>
 
   <build>
     <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-assembly-plugin</artifactId>
-            <version>3.5.0</version>
-            <configuration>
-                <descriptorRefs>
-                    <descriptorRef>jar-with-dependencies</descriptorRef>
-                </descriptorRefs>
-                <!-- UNCOMMENT TO RUN WITH JAVASSIST
-                <archive>
-                    <manifestFile>../javassist/src/main/resources/META-INF/MANIFEST.MF</manifestFile>
-                </archive>
-                -->
-            </configuration>
-            <executions>
-                <execution>
-                    <id>assemble-all</id>
-                    <phase>package</phase>
-                    <goals>
-                        <goal>single</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+      </plugin>
     </plugins>
   </build>
+
 </project>
