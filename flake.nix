@@ -33,6 +33,7 @@
             go
             jdk11
             maven
+            jdt-language-server
           ];
 
           shellHook = ''
