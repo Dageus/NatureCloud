@@ -89,9 +89,8 @@ public class CountingTransformer implements ClassFileTransformer {
     MethodInfo mi = behavior.getMethodInfo();
 
     CodeAttribute codeAttribute = mi.getCodeAttribute();
-    if (codeAttribute == null) {
+    if (codeAttribute == null)
       return;
-    }
 
     ConstPool constPool = mi.getConstPool();
 
@@ -129,9 +128,9 @@ public class CountingTransformer implements ClassFileTransformer {
 
   protected void transform(CtClass clazz) throws Exception {
     for (CtBehavior behavior : clazz.getDeclaredBehaviors()) {
-      if ((AccessFlag.ABSTRACT & behavior.getModifiers()) == 0) {
+      if ((AccessFlag.ABSTRACT & behavior.getModifiers()) == 0)
         transform(behavior);
-      }
+
     }
   }
 
@@ -163,19 +162,17 @@ public class CountingTransformer implements ClassFileTransformer {
   @Override
   public final byte[] transform(ClassLoader loader, String className, Class<?> classBeingRedefined,
       ProtectionDomain protectionDomain, byte[] classfileBuffer) throws IllegalClassFormatException {
-    if (className == null) {
+    if (className == null)
       return null;
-    }
 
     String canonicalClassName = className.replace('/', '.');
-    if (canonicalClassName.startsWith(InstructionCounter.class.getPackageName())) {
+    if (canonicalClassName.startsWith(InstructionCounter.class.getPackageName()))
       return null;
-    }
 
     for (String packageName : packageNameList) {
-      if (canonicalClassName.startsWith(packageName)) {
+      if (canonicalClassName.startsWith(packageName))
         return transform(classfileBuffer);
-      }
+
     }
     return null;
   }
