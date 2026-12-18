@@ -5,7 +5,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class InstrumentationAgent {
-  static final String DEFAULT_PACKAGES = "io.github.dageus.naturecloud";
+  static final String DEFAULT_PACKAGES = "io.github.dageus.naturecloud.fractals,"
+      + "io.github.dageus.naturecloud.dna,"
+      + "io.github.dageus.naturecloud.grayscott";
 
   public static final String INSTRUMENTATION_ENABLED = "naturecloud.instrumentation.enabled";
 
@@ -14,9 +16,10 @@ public class InstrumentationAgent {
    *
    * <p>
    * Usage: {@code -javaagent:instrumentation.jar[=packages[:dumpDir]]}
-   * packages: comma-separated package prefixes to instrument
-   * (default: io.github.dageus.naturecloud)
-   * dumpDir: if set, instrumented .class files are also written there (debug
+   * - packages: comma-separated package prefixes to instrument
+   * (default: the fractals, dna and grayscott workload packages.
+   * The webserver and its X-Cost-* measurement code are not instrumented)
+   * - dumpDir: if set, instrumented .class files are also written there (debug
    * only)
    *
    * @param agentArgs the text after '=' in -javaagent, or null if there is none
