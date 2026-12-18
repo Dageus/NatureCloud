@@ -7,10 +7,13 @@ import java.util.List;
 public class InstrumentationAgent {
   static final String DEFAULT_PACKAGES = "io.github.dageus.naturecloud";
 
+  public static final String INSTRUMENTATION_ENABLED = "naturecloud.instrumentation.enabled";
+
   /**
    * Invoked by the JVM before the application's main method.
    *
-   * <p>Usage: {@code -javaagent:instrumentation.jar[=packages[:dumpDir]]}
+   * <p>
+   * Usage: {@code -javaagent:instrumentation.jar[=packages[:dumpDir]]}
    * packages: comma-separated package prefixes to instrument
    * (default: io.github.dageus.naturecloud)
    * dumpDir: if set, instrumented .class files are also written there (debug
@@ -35,5 +38,6 @@ public class InstrumentationAgent {
 
     List<String> packageList = Arrays.asList(packages.split(","));
     inst.addTransformer(new CountingTransformer(packageList, dumpDir), false);
+    System.setProperty(INSTRUMENTATION_ENABLED, "true");
   }
 }
