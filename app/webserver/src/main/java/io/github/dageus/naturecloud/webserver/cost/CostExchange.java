@@ -11,25 +11,24 @@ import com.sun.net.httpserver.HttpContext;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpPrincipal;
 
-import io.github.dageus.naturecloud.instrumentation.InstructionCounter;
-import io.github.dageus.naturecloud.instrumentation.RequestComplexity;
-
 class CostExchange extends HttpExchange {
 
   private final HttpExchange inner;
+  private final CostMeter meter;
+  private final Snapshot start;
 
-  CostExchange(HttpExchange inner) {
+  CostExchange(HttpExchange inner, Snapshot start, CostMeter meter) {
     this.inner = inner;
+    this.start = start;
+    this.meter = meter;
   }
 
   @Override
   public void sendResponseHeaders(int rCode, long length) throws IOException {
-    if (rCode == 200) {
-      RequestComplexity requestComplexity = InstructionCounter.pop();
-      Headers headers = inner.getResponseHeaders();
-      headers.add("X-Cost-Instructions", Long.toString(requestComplexity.getInstructions()));
-      headers.add("X-Cost-Allocations", Long.toString(requestComplexity.getAllocations()));
-    }
+
+    if (rCode == 200)
+      meter.addHeaders(start, inner.getResponseHeaders());
+
     inner.sendResponseHeaders(rCode, length);
   }
 

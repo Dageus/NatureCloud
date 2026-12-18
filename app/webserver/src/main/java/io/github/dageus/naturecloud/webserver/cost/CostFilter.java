@@ -5,21 +5,17 @@ import java.io.IOException;
 import com.sun.net.httpserver.Filter;
 import com.sun.net.httpserver.HttpExchange;
 
-import io.github.dageus.naturecloud.instrumentation.InstructionCounter;
-import io.github.dageus.naturecloud.instrumentation.InstrumentationAgent;
-
 public class CostFilter extends Filter {
-  private final boolean instrumentationEnabled = Boolean.getBoolean(InstrumentationAgent.INSTRUMENTATION_ENABLED);
+  private final CostMeter meter = new CostMeter();
 
   @Override
   public void doFilter(HttpExchange exchange, Filter.Chain chain) throws IOException {
-    if (!instrumentationEnabled
-        || "OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+    if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
       chain.doFilter(exchange);
       return;
     }
-    InstructionCounter.reset();
-    chain.doFilter(new CostExchange(exchange));
+
+    chain.doFilter(new CostExchange(exchange, meter.start(), meter));
   }
 
   @Override
