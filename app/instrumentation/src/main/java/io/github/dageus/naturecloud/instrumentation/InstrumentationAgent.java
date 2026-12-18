@@ -28,12 +28,10 @@ public class InstrumentationAgent {
 
     if (agentArgs != null && !agentArgs.isBlank()) {
       String[] parts = agentArgs.split(":", 2);
-      if (!parts[0].isBlank()) {
+      if (!parts[0].isBlank())
         packages = parts[0];
-      }
-      if (parts.length == 2 && !parts[1].isBlank()) {
+      if (parts.length == 2 && !parts[1].isBlank())
         dumpDir = parts[1];
-      }
     }
 
     List<String> packageList = Arrays.asList(packages.split(","));
